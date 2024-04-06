@@ -10,7 +10,7 @@ So as you may have already noticed, we place great emphasis on building safe app
 
 ### Getting started with Plume
 
-- [Install Plume on your machine](get-started/Install-Plume-on-your-machine.md)
+- [Install Plume on your machine](wiki/Install-Plume-on-your-machine)
 - Learn the basics of the language
   - [Variables and types](get-started/basics/Variables-and-types.md)
   - [Functions and anonymous functions](get-started/basics/Functions-and-anonymous-functions.md)
