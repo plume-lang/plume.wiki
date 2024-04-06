@@ -7,6 +7,12 @@ So, let's get started with the installation process.
 * You may download the latest release of Plume from the [official GitHub repository](https://github.com/plume-lang/plume/releases).
 * Once you have downloaded the release, you can extract the archive and move the folder to a location of your choice.
 * Then you can either add the Plume binary folder to your `PATH` environment variable or use the binary directly from the folder.
+* You also have to set the `PLUME_PATH` environment variable to the standard library folder. This is necessary for the compiler to find the standard library.
+
+```sh
+export PATH=$PATH:/path/to/plume/bin
+export PLUME_PATH=/path/to/plume/standard
+```
 
 ### Basic usage of Plume
 
