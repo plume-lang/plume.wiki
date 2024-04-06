@@ -14,6 +14,18 @@ export PATH=$PATH:/path/to/plume/bin
 export PLUME_PATH=/path/to/plume/standard
 ```
 
+## Install through Scoop
+
+```shell
+scoop bucket add plume-lang https://github.com/plume-lang/plume-bucket
+```
+
+Then you can install Plume:
+
+```shell
+scoop install plume-lang/plume
+```
+
 ### Basic usage of Plume
 
 Plume in its early stage just provides a basic CLI experience. You can only compile and run Plume programs. Here is a simple example of how to compile and run a Plume program:
