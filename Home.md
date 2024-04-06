@@ -12,11 +12,11 @@ So as you may have already noticed, we place great emphasis on building safe app
 
 - [Install Plume on your machine](wiki/Install-Plume-on-your-machine)
 - Learn the basics of the language
-  - [Variables and types](get-started/basics/Variables-and-types.md)
-  - [Functions and anonymous functions](get-started/basics/Functions-and-anonymous-functions.md)
-  - [Control structures](get-started/basics/Control-structures.md)
-  - [User-defined data types](get-started/basics/Used-defined-data-types.md)
-  - [Extension system](get-started/basics/Extension-system.md)
+  - [Variables and types](wiki/Variables-and-types)
+  - [Functions and anonymous functions](wiki/Functions-and-anonymous-functions)
+  - [Control structures](wiki/Control-structures)
+  - [User-defined data types](wiki/Used-defined-data-types)
+  - [Extension system](wiki/Extension-system)
 - Go further with Plume
   - Dot chained calls
   - Error handling
