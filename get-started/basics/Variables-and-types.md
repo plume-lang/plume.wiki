@@ -59,3 +59,32 @@ An important thing to note is that you can't define what we call a heterogeneous
 my_list = [1, "Hello, world!"]
 ```
 
+### Tuples
+
+A tuple is a fixed-size collection of values. It's like a list but with a fixed number of elements and each element can have a different type.
+
+```java
+// Declare a tuple of an integer and a string
+my_tuple: (int, str) = (42, "Hello, world!")
+```
+
+You can access the values of a tuple by using either `fst` or `snd` functions:
+
+```java
+// Access the first value of the tuple
+first_value = my_tuple.fst() // This will return `42`
+second_value = my_tuple.snd() // This will return `"Hello, world!"`
+```
+
+> Tuples are a standard library feature in Plume. They are not built-in like lists or literals.
+
+### Unit
+
+The `unit` type is a type that represents nothing. It's like the `void` in other languages. It's used when you don't need to return a value from a function.
+
+```java
+// Declare a variable of type `unit`
+my_unit: unit = unit
+```
+
+> `()` is an alias for `unit` type.
