@@ -22,8 +22,8 @@ println("Hello world from Plume")
 Then run the following commands:
 
 ```sh
-plumec compile my_program.plm # Outputs to my_program.bin
-plume run my_program.bin # Runs the program
+plumec my_program.plm # Outputs to my_program.bin
+plume my_program.bin # Runs the program
 ```
 
 That's it! You have successfully installed Plume on your machine and run your first program. Now you may be interested in learning more about the language basics features. 
