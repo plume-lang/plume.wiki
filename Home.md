@@ -18,12 +18,10 @@ So as you may have already noticed, we place great emphasis on building safe app
   - [User-defined data types](wiki/Used-defined-data-types)
   - [Extension system](wiki/Extension-system)
 - Go further with Plume
-  - Dot chained calls
-  - Error handling
-  - Slicing operator
-  - Mutable variables
-  - Currying and partial application
-  - Using the standard library
+  - [Dot chained calls](wiki/Dot-chained-calls)
+  - [Error handling](wiki/Error-handling)
+  - [Slicing operator](wiki/Slicing-operator)
+  - [Mutable variables](wiki/Mutable-variables)
 - Extend the capabilities of Plume
   - Interacting with C libraries
   - Linking your dynamic libraries
