@@ -8,16 +8,18 @@ Conditional statements are a way to execute a block of code only if a condition 
 
 ```java
 // Compute the BMI of a person given their weight and height
-compute_bmi(weight: float, height: float): str => 
+fn compute_bmi(weight: float, height: float): str {
   bmi = weight / (height * height)
-  if bmi < 18.5 then 
+  if bmi < 18.5 {
     return "Underweight"
-  else if bmi >= 18.5 && bmi < 25.0 then
+  } else if bmi >= 18.5 && bmi < 25.0 {
     return "Normal"
-  else if bmi >= 25.0 && bmi < 30.0 then
+  } else if bmi >= 25.0 && bmi < 30.0 {
     return "Overweight"
-  else 
+  } else {
     return "Obese"
+  }
+}
 ```
 
 In the previous example, we have defined a function `compute_bmi` that takes two arguments `weight` and `height`, and returns a string. The function computes the BMI of a person given their weight and height and returns a message according to the result.
@@ -28,7 +30,8 @@ In some cases, you may want to return a value directly from the `if` statement. 
 
 ```java
 // Define a factorial function using an inlined if statement
-factorial(n: int): int => if n == 0 then 1 else n * factorial(n - 1)
+fn factorial(n: int): int => 
+  if n == 0 { 1 } else { n * factorial(n - 1) }
 ```
 
 In the previous example, the `if` statement has been used as an expression to return a value directly from the function.
@@ -39,11 +42,13 @@ There are no `for` or `while` loops in Plume yet. But you can use recursion to i
 
 ```java
 // Define a function that iterates over a list
-iterate_list(l: [int]): int => 
-  if l == [] then
+iterate_list(l: [int]): int {
+  if l == [] {
     return 0
-  else
-    return l[0] + iterate_list(l[1:])
+  } else {
+    return l[0] + iterate_list(l[1..])
+  }
+}
 ```
 
 In this function, if you try to compile the code, you will get an error because `l[0]` is not an integer but an optional integer: this is where Plume safety comes into play. You need to handle the case where the list is empty to avoid runtime errors.
@@ -54,10 +59,12 @@ Pattern matching is a way to answer the previous issue. It's a way to match a va
 
 ```java
 // Define a function that iterates over a list using pattern matching
-iterate_list(l: [int]): int => 
-  return switch l
+iterate_list(l: [int]): int {
+  return switch l {
     case [] => 0
     case [x, ..xs] => x + iterate_list(xs)
+  }
+}
 ```
 
 In this function, we have used the `switch` statement to match the value of `l` against the patterns `[]` and `[x, ..xs]`. The `..` operator is used to match the rest of the list.

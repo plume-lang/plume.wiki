@@ -2,18 +2,19 @@ After having learned about variables and basic types, we want to create more com
 
 ### Declaring a function
 
-Like variables, functions are declared without a specific keyword. You can declare a function by writing its name followed by a list of arguments and a block of code or an inline expression. 
+Unlike variables, functions need a specific keyword to be defined. In Plume, this keyword is `fn`.
 
 ```java
 // Declare a function named `add` that takes two arguments `a` and `b` and returns their sum
-add(a: int, b: int): int => a + b
+fn add(a: int, b: int): int => a + b
 ```
 
 ```java
 // Declare a function that add twice the value of `a` to the value of `b`
-add_twice(a: int, b: int): int => 
+fn add_twice(a: int, b: int): int {
   c = add(a, a)
   return add(c, b)
+}
 ```
 
 #### Return statement
@@ -24,12 +25,12 @@ In the previous example, `return` has been used in one case and not in the other
 
 Anonymous functions are functions that are declared without a name. They are useful when you need to pass a function as an argument to another function or when you need to return a function from another function. 
 
-```java
+```rs
 // Declare a function that apply a function to a value
-apply<A, B>(f: (A) -> B, value: A): B => f(value)
+fn apply<A, B>(f: (A) -> B, value: A): B => f(value)
 
 // Use the `apply` function to apply an anonymous function to a value
-result = apply(x => x + 1, 42) // This will return `43`
+result = apply(fn x => x + 1, 42) // This will return `43`
 ```
 
 #### Generic types
@@ -40,6 +41,6 @@ Generics permit to writing of more generalized code and to avoid code duplicatio
 
 #### Function types
 
-As said before, functions are first-class citizens in Plume. This means that they may be better typed than a simple `int` or `str`. In Plume, you can define a function type by writing `(A, B, C, ...) -> R` where `A`, `B`, `C`, ... are the types of the arguments and `R` is the type of the return value. 
+As said before, functions are first-class citizens in Plume. This means that they may be better typed than a simple `int` or `str`. In Plume, you can define a function type by writing `fn(A, B, C, ...): R` where `A`, `B`, `C`, ... are the types of the arguments and `R` is the type of the return value. 
 
 So `add`'s type would be `(int, int) -> int`, and `apply`'s type would be `((A) -> B, A) -> B`.

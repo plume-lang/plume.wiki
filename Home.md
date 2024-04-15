@@ -21,6 +21,7 @@ So as you may have already noticed, we place great emphasis on building safe app
   - Dot chained calls
   - Error handling
   - Slicing operator
+  - Mutable variables
   - Currying and partial application
   - Using the standard library
 - Extend the capabilities of Plume

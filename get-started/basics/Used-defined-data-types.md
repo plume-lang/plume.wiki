@@ -6,7 +6,7 @@ Compound types are types that are composed of other types and are used to repres
 
 ```java
 // Define a compound type named `point` that represents a point in a 2D space
-type point = point(int, int)
+type point { point(int, int) }
 ```
 
 In the previous example, we have defined a compound type named `point` that represents a point in a 2D space. The type is composed of two integers that represent the `x` and `y` coordinates of the point.
@@ -15,7 +15,7 @@ But data types can be also single values. You could for instance define a type `
 
 ```java
 // Define a compound type named `unit` that represents a single value
-type unit = unit
+type unit { unit }
 ```
 
 > That's a bit weird, isn't it? But it's a common pattern in functional programming languages to have a type that represents a single value.
@@ -27,7 +27,7 @@ Compound types can also be generic, meaning that they can accept any type of val
 
 ```java
 // Define a generic compound type named `pair` that represents a pair of values
-type pair<A, B> = pair(A, B)
+type pair<A, B> { pair(A, B) }
 ```
 
 And we could use this type to represent a pair of integers.
@@ -45,9 +45,10 @@ For instance, we could define a linked-list implementation using a sum type.
 
 ```java
 // Define a sum type named `list` that represents a linked list
-type list<A> = 
-  | nil
-  | cons(A, list<A>)
+type list<A> {
+  nil,
+  cons(A, list<A>)
+}
 ```
 
 In the previous example, we have defined a sum type named `list` that represents a linked list. The type is composed of two constructors: `nil` which represents an empty list and `cons` which represents a list with a head element and a tail list.
@@ -56,7 +57,7 @@ We could use this type to represent a list of integers.
 
 ```java
 // Define a list of integers
-my_list: list(int) = cons(1, cons(2, cons(3, nil)))
+my_list: list<int> = cons(1, cons(2, cons(3, nil)))
 ```
 
 ### Pattern matching
@@ -65,9 +66,10 @@ Using all these features, we want now to interact with the data types we have de
 
 ```java
 // Define a function that computes the length of a list using pattern matching
-length(l: list<A>): int => switch l
+fn length(l: list<A>): int => switch l {
   case nil => 0
   case cons(?, xs) => 1 + length(xs)
+}
 ```
 
 This is easy to understand: if the list is empty, then the length is `0`. Otherwise, the length is `1` plus the length of the tail of the list. Computing the length of a list is like summing `1` for each element of the list.

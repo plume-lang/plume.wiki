@@ -1,5 +1,10 @@
 Variables are the most user-defined basic features that you can manipulate in the language. They're used to store values of different types and to manipulate them. 
 
+In Plume, what we call variables are immutable by default. That means that once you assign a value to a variable, you can't change it. This is a design choice to ensure that the code is safer and easier to reason about.
+
+Variables are technically referring to a memory location that can be updated. But in Plume, we prefer distinguishing between variables and mutable variables.
+A variable is just a value identified by a name.
+
 So a variable is just an identifier that you can use to store a value. In Plume, an identifier can be anything that starts with a letter and can contain letters, numbers, and underscores.
 
 ### Declaring a variable
@@ -20,9 +25,32 @@ my_variable: int = 42
 
 If you don't specify the type of the variable, Plume will infer it from the value you assign to it. But when specifying it, it will be checked to ensure that the value you assign to it is of the correct type.
 
-```java
-x: str = "Hello, world!" // This is correct
+```rs
+mut x: str = "Hello, world!" // This is correct
 y: str = 42 // This will raise a type error because 42 is an integer and not a string
+```
+
+### Mutable variables
+
+You may have noticed that we used the `mut` keyword in the previous example. This keyword is used to declare a mutable variable. A mutable variable is a variable that you can update after its declaration.
+
+```java
+// Declare a mutable variable named `my_variable` of type `int` and assign the value `42` to it
+mut my_variable: int = 42
+```
+
+You can update the value of a mutable variable by using the assignment operator.
+
+```java
+// Update the value of the variable `my_variable`
+my_variable = 43
+```
+
+But, you can't update the value of a mutable variable with a value of a different type.
+
+```java
+// This will raise a type error because the value is a string and not an integer
+my_variable = "Hello, world!"
 ```
 
 ### Literals
