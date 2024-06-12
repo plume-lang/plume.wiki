@@ -44,8 +44,8 @@ println("Hello world from Plume")
 Run the following commands:
 
 ```sh
-plumec my_program.plm # Outputs to my_program.bin
-plume my_program.bin # Runs the program
+plumec my_program.plm # Outputs to my_program.js
+node my_program.js # Outputs "Hello world from Plume"
 ```
 
 That's it! You have successfully installed Plume on your machine and run your first program. Now you may be interested in learning more about the language's basic features.

@@ -23,5 +23,5 @@ So as you may have already noticed, we place great emphasis on building safe app
   - [Slicing operator](wiki/Slicing-operator)
   - [Mutable variables](wiki/Mutable-variables)
 - Extend the capabilities of Plume
-  - Interacting with C libraries
+  - Interacting with Javascript libraries
   - Linking your dynamic libraries
