@@ -43,4 +43,4 @@ Generics permit to writing of more generalized code and to avoid code duplicatio
 
 As said before, functions are first-class citizens in Plume. This means that they may be better typed than a simple `int` or `str`. In Plume, you can define a function type by writing `fn(A, B, C, ...): R` where `A`, `B`, `C`, ... are the types of the arguments and `R` is the type of the return value. 
 
-So `add`'s type would be `fn(int, int): int`, and `apply`'s type would be `((A) -> B, A) -> B`.
+So `add`'s type would be `fn(int, int): int`, and `apply`'s type would be `fn(fn(A:) B, A): B`.

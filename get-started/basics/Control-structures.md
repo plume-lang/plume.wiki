@@ -1,6 +1,6 @@
 How about computing BMI and interpreting the result for people given their weight and height? 
 
-That's a good example to introduce control structures in Plume. To do such a thing and especially interpret the BMI result, we need to conditionally check the BMI value and return a message according to the result.
+That's a good example of introducing control structures in Plume. To do such a thing and especially interpret the BMI result, we need to conditionally check the BMI value and return a message according to the result.
 
 ### Conditional statements
 
@@ -9,12 +9,12 @@ Conditional statements are a way to execute a block of code only if a condition 
 ```java
 // Compute the BMI of a person given their weight and height
 fn compute_bmi(weight: float, height: float): str {
-  bmi = weight / (height * height)
+  bmi = weight / height * height
   if bmi < 18.5 {
     return "Underweight"
-  } else if bmi >= 18.5 && bmi < 25.0 {
-    return "Normal"
-  } else if bmi >= 25.0 && bmi < 30.0 {
+  } else if bmi < 25.0 {
+    return "Normal weight"
+  } else if bmi < 30.0 {
     return "Overweight"
   } else {
     return "Obese"
@@ -31,7 +31,7 @@ In some cases, you may want to return a value directly from the `if` statement. 
 ```java
 // Define a factorial function using an inlined if statement
 fn factorial(n: int): int => 
-  if n == 0 { 1 } else { n * factorial(n - 1) }
+  if n == 0 { return 1 } else { return n * factorial(n - 1) }
 ```
 
 In the previous example, the `if` statement has been used as an expression to return a value directly from the function.
@@ -42,7 +42,7 @@ There are no `for` or `while` loops in Plume yet. But you can use recursion to i
 
 ```java
 // Define a function that iterates over a list
-iterate_list(l: [int]): int {
+fn iterate_list(l: [int]): int {
   if l == [] {
     return 0
   } else {
@@ -59,7 +59,7 @@ Pattern matching is a way to answer the previous issue. It's a way to match a va
 
 ```java
 // Define a function that iterates over a list using pattern matching
-iterate_list(l: [int]): int {
+fn iterate_list(l: [int]): int {
   return switch l {
     case [] => 0
     case [x, ..xs] => x + iterate_list(xs)
